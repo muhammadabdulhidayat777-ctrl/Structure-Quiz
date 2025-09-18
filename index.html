@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kuis Grammar</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; }
+    .question { margin-bottom: 20px; }
+    button { padding: 10px 20px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Kuis Grammar</h1>
+  <form id="quizForm">
+    <div class="question">
+      <p>1. Sam Spade and Rick Blaine ____ of Humpfrey Bogart’s more famous roles.</p>
+      <label><input type="radio" name="q1" value="A"> A. they are two</label><br>
+      <label><input type="radio" name="q1" value="B"> B. two of them</label><br>
+      <label><input type="radio" name="q1" value="C"> C. two of them are</label><br>
+      <label><input type="radio" name="q1" value="D"> D. are two</label>
+    </div>
+    <div class="question">
+      <p>2. The hard palate _____ between the mouth and nasal passages.</p>
+      <label><input type="radio" name="q2" value="A"> A. forming partition</label><br>
+      <label><input type="radio" name="q2" value="B"> B. forms a partition</label><br>
+      <label><input type="radio" name="q2" value="C"> C. a partition forms</label><br>
+      <label><input type="radio" name="q2" value="D"> D. a form and a partition</label>
+    </div>
+    <div class="question">
+      <p>3. Different hormones ____ at the same time on a particular target issue.</p>
+      <label><input type="radio" name="q3" value="A"> A. usually act</label><br>
+      <label><input type="radio" name="q3" value="B"> B. usuallay acting</label><br>
+      <label><input type="radio" name="q3" value="C"> C. they usual act</label><br>
+      <label><input type="radio" name="q3" value="D"> D. the usual action</label>
+    </div>
+    <div class="question">
+      <p>4. _____ of precious gems is determined by their hardness.</p>
+      <label><input type="radio" name="q4" value="A"> A. The valuable</label><br>
+      <label><input type="radio" name="q4" value="B"> B. It is the value</label><br>
+      <label><input type="radio" name="q4" value="C"> C. It is valuable</label><br>
+      <label><input type="radio" name="q4" value="D"> D. The value</label>
+    </div>
+    <button type="button" onclick="checkAnswers()">Submit</button>
+  </form>
+  <p id="result"></p>
+
+  <script>
+    function checkAnswers() {
+      const answers = { q1: "D", q2: "B", q3: "A", q4: "D" };
+      let score = 0;
+      let total = Object.keys(answers).length;
+
+      for (let q in answers) {
+        let selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === answers[q]) {
+          score++;
+        }
+      }
+      document.getElementById("result").textContent = 
+        `Skor Anda: ${score} dari ${total}`;
+    }
+  </script>
+</body>
+</html>
